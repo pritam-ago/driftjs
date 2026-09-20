@@ -7,6 +7,7 @@ import { initCommand } from "./init";
 import { saveCommand } from "./save";
 import { listCommand } from "./list";
 import { statusCommand } from "./status";
+import { completionCommand } from "./completion";
 
 const program = new Command();
 
@@ -70,5 +71,12 @@ program
   .option("--dry-run", "Print the SQL this would run and execute nothing")
   .option("--yes", "Skip the confirmation, and allow a non-local target")
   .action(restoreCommand);
+
+
+program
+  .command("completion")
+  .description("Print shell completion script")
+  .argument("<shell>", "Shell to generate completion for (bash or zsh)")
+  .action(completionCommand);
 
 program.parse(process.argv);
