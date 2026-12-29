@@ -512,3 +512,5 @@ None of the following exists. There is no code for any of it in this repository.
 ## License
 
 MIT — see [LICENSE](LICENSE).
+
+Made by [Vikas Pritam (coldpacket)](https://www.vikaspritam.dev).
