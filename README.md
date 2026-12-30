@@ -111,6 +111,22 @@ The flags that matter:
 
 `drift diff` takes no `--db`. It reads snapshots, not databases.
 
+## Shell completion
+
+Generate shell completion scripts for `bash` or `zsh`:
+
+```console
+# Bash
+$ source <(drift completion bash)
+
+# Zsh
+$ source <(drift completion zsh)
+```
+
+To load completion automatically, add the appropriate `source` command to your shell startup file (`~/.bashrc` for Bash or `~/.zshrc` for Zsh).
+
+Completion includes Drift commands, command-specific flags, and saved snapshot names for `drift diff` and `drift restore`.
+
 ### Naming and comparing
 
 ```console

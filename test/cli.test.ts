@@ -31,6 +31,24 @@ afterAll(() => {
 beforeEach(resetSchema);
 
 describe("drift CLI", () => {
+  it("generates bash completion", () => {
+    const result = drift("completion", "bash");
+
+    expect(result.status).toBe(0);
+    expect(result.stdout).toContain("_drift_completion");
+    expect(result.stdout).toContain("complete -F _drift_completion drift");
+    expect(result.stdout).toContain("init save status list capture diff restore");
+  });
+
+  it("generates zsh completion", () => {
+    const result = drift("completion", "zsh");
+
+    expect(result.status).toBe(0);
+    expect(result.stdout).toContain("#compdef drift");
+    expect(result.stdout).toContain("_drift_completion");
+    expect(result.stdout).toContain("init:Create a drift workspace");
+    expect(result.stdout).toContain("restore");
+  });
   it("captures a snapshot to a file", async () => {
     await sql(`CREATE TABLE users (id int PRIMARY KEY, email text)`, `INSERT INTO users VALUES (1, 'a@example.com')`);
 
